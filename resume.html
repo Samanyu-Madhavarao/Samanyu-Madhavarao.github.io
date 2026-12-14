@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Resume | Your Name</title>
+  <meta name="description" content="Portfolio of Your Name, computer engineering student.">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container bar">
+      <a class="brand" href="index.html">Your Name</a>
+      <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false">Menu</button>
+      <nav class="nav" id="nav"><a href="index.html">Home</a><a href="projects.html">Projects</a><a href="about.html">About & Contact</a><a href="resume.html" class="active" aria-current="page">Resume</a></nav>
+    </div>
+  </header>
+  <main class="container">
+    <h1>Resume</h1>
+    <p><a class="btn" href="assets/resume.pdf" download>Download PDF</a>
+       <a class="btn secondary" href="assets/resume.pdf" target="_blank" rel="noopener">Open in new tab</a></p>
+
+    <section>
+      <h2>Experience</h2>
+      <h3>Job Title, Company</h3>
+      <p class="meta">Month 20XX to Month 20XX</p>
+      <ul>
+        <li>Built X using Y, resulting in Z.</li>
+        <li>Collaborated with a team of N to deliver...</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Education</h2>
+      <h3>B.S. Computer Engineering, Your University</h3>
+      <p class="meta">Expected May 20XX &middot; GPA: X.XX</p>
+    </section>
+
+    <section>
+      <h2>Preview</h2>
+      <object class="pdf" data="assets/resume.pdf" type="application/pdf">
+        <p>PDF preview isn't available in your browser. Use the download button above.</p>
+      </object>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="container">&copy; <span id="year">2026</span> Your Name</div>
+  </footer>
+  <script src="js/main.js"></script>
+</body>
+</html>
