@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Custom Arcade Controller | Samanyu Madhavarao</title>
+  <meta name="description" content="Case study: a wired leverless arcade controller with a custom STM32 PCB, C firmware, and a Fusion 360 enclosure.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Source+Serif+4:opsz,wght@8..60,400..700&display=swap" rel="stylesheet">
+  <script>try{var t=localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.dataset.theme=t}catch(e){}</script>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container bar">
+      <a class="brand" href="../index.html">Samanyu Madhavarao</a>
+      <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false">Menu</button>
+      <nav class="nav" id="nav"><a href="../index.html">Home</a><a href="../projects.html" class="active">Projects</a><a href="../about.html">About & Contact</a><a href="../resume.html">Resume</a></nav>
+    </div>
+  </header>
+
+  <main class="container case">
+    <p><a href="../projects.html">All projects</a></p>
+    <h1>Custom Arcade Controller</h1>
+    <p class="lead">A wired, leverless-style controller for PC fighting games, designed from the PCB up around low-latency input.</p>
+
+    <dl class="facts">
+      <div><dt>Timeframe</dt><dd>Spring 2026</dd></div>
+      <div><dt>Role</dt><dd>Solo: PCB, firmware, enclosure</dd></div>
+      <div><dt>Tools</dt><dd>STM32, C, KiCad, Fusion 360</dd></div>
+      <div><dt>Links</dt><dd><a href="https://github.com/Samanyu-Madhavarao/leverless_v2" target="_blank" rel="noopener">GitHub repo</a></dd></div>
+    </dl>
+
+    <figure class="fig">
+        <img src="../assets/projects/arcade-controller/hero.jpg" alt="The finished arcade controller" onerror="this.parentElement.classList.add('missing');this.remove()">
+        <figcaption>The finished controller. (hero.jpg)</figcaption>
+      </figure>
+
+    <h2>Overview</h2>
+    <p>Leverless controllers replace the joystick with buttons, which many fighting game players prefer for speed and precision. I wanted to build one end to end: design the board, write the firmware, and make the enclosure. The goal was a controller that connects to a PC directly over USB with as little input delay as possible.</p>
+    <p class="todo">TODO: Add one sentence on why you built it (a game you play, a commercial controller you wanted to improve on, etc.).</p>
+
+    <h2>Goals and constraints</h2>
+    <ul>
+      <li>Low-latency input over a direct USB connection</li>
+      <li>A leverless button layout suited to fighting games</li>
+      <li>A custom PCB and enclosure rather than an off-the-shelf kit</li>
+      <li class="todo">TODO: Add any others, such as budget, size, button count, or manufacturing limits.</li>
+    </ul>
+
+    <h2>Design and approach</h2>
+
+    <h3>Hardware</h3>
+    <p>The controller is built around an STM32 microcontroller on a custom PCB designed in KiCad. I chose to connect over USB directly from the microcontroller to keep the input path short.</p>
+    <p class="todo">TODO: Which STM32 part did you use, and why? Add how the buttons are wired (direct GPIO, matrix) and any decisions on debouncing, connectors, or power.</p>
+    <figure class="fig">
+        <img src="../assets/projects/arcade-controller/schematic.png" alt="KiCad schematic of the controller" onerror="this.parentElement.classList.add('missing');this.remove()">
+        <figcaption>KiCad schematic. (schematic.png)</figcaption>
+      </figure>
+    <figure class="fig">
+        <img src="../assets/projects/arcade-controller/pcb-layout.png" alt="KiCad PCB layout" onerror="this.parentElement.classList.add('missing');this.remove()">
+        <figcaption>Board layout. (pcb-layout.png)</figcaption>
+      </figure>
+
+    <h3>Firmware</h3>
+    <p>The firmware is written in C using STM32CubeIDE. It reads the button states and reports them to the PC over USB.</p>
+    <p class="todo">TODO: Describe how it works. Is it polling or interrupt-driven? What USB device class does it use (HID gamepad, for example)? What is the polling rate? A short code snippet or flow diagram would fit well here.</p>
+
+    <h3>Enclosure</h3>
+    <p>I designed a custom shell in Autodesk Fusion to house the board and buttons.</p>
+    <p class="todo">TODO: Add how it was made (3D printed, laser cut), how the PCB mounts, and what you changed between versions.</p>
+    <figure class="fig">
+        <img src="../assets/projects/arcade-controller/enclosure-render.png" alt="Fusion 360 render of the enclosure" onerror="this.parentElement.classList.add('missing');this.remove()">
+        <figcaption>Enclosure model in Fusion. (enclosure-render.png)</figcaption>
+      </figure>
+
+    <h2>Challenges and what I learned</h2>
+    <p class="todo">TODO: Describe one or two real problems and how you solved them. Think of a bug, a board revision, a USB enumeration issue, or a fit problem. Say what you'd do differently. Recruiters read this section closely.</p>
+
+    <h2>Results</h2>
+    <p class="todo">TODO: What works? Add measurements if you have them (input latency, polling rate), plus a photo or video of it in use.</p>
+    <figure class="fig">
+        <img src="../assets/projects/arcade-controller/demo.jpg" alt="The controller in use" onerror="this.parentElement.classList.add('missing');this.remove()">
+        <figcaption>The controller in use. (demo.jpg)</figcaption>
+      </figure>
+
+    <h2>Next steps</h2>
+    <p class="todo">TODO: What would you change in a v3 (more buttons, wireless, RGB, a better enclosure)?</p>
+
+    <h2>Source files</h2>
+    <p>The repository is organized into three folders:</p>
+    <ul>
+      <li><a href="https://github.com/Samanyu-Madhavarao/leverless_v2/tree/main/leverless_board_v2" target="_blank" rel="noopener">leverless_board_v2</a> (PCB design)</li>
+      <li><a href="https://github.com/Samanyu-Madhavarao/leverless_v2/tree/main/leverless_build_v2" target="_blank" rel="noopener">leverless_build_v2</a> (firmware and build)</li>
+      <li><a href="https://github.com/Samanyu-Madhavarao/leverless_v2/tree/main/leverless_shell_v2" target="_blank" rel="noopener">leverless_shell_v2</a> (enclosure)</li>
+    </ul>
+
+    <nav class="case-nav" aria-label="Project navigation">
+      <a href="nba-analyst-agent.html">Previous: Live NBA Analyst Agent</a>
+      <a href="chip8-emulator.html">Next: CHIP-8 Emulator</a>
+    </nav>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">&copy; <span id="year">2026</span> Samanyu Madhavarao</div>
+  </footer>
+  <script src="../js/main.js"></script>
+</body>
+</html>

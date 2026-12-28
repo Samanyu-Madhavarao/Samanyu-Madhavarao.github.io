@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Live NBA Analyst Agent | Samanyu Madhavarao</title>
+  <meta name="description" content="Case study: an AI agent that predicts live NBA game outcomes using real-time data.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Source+Serif+4:opsz,wght@8..60,400..700&display=swap" rel="stylesheet">
+  <script>try{var t=localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.dataset.theme=t}catch(e){}</script>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container bar">
+      <a class="brand" href="../index.html">Samanyu Madhavarao</a>
+      <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false">Menu</button>
+      <nav class="nav" id="nav"><a href="../index.html">Home</a><a href="../projects.html" class="active">Projects</a><a href="../about.html">About & Contact</a><a href="../resume.html">Resume</a></nav>
+    </div>
+  </header>
+
+  <main class="container case">
+    <p><a href="../projects.html">All projects</a></p>
+    <h1>Live NBA Analyst Agent</h1>
+    <p class="lead">An AI agent that predicts the outcome of live NBA games from real-time data.</p>
+
+    <dl class="facts">
+      <div><dt>Timeframe</dt><dd>June 2026 to present</dd></div>
+      <div><dt>Role</dt><dd class="todo">TODO: your role</dd></div>
+      <div><dt>Tools</dt><dd>Python, Flask, Gemini</dd></div>
+      <div><dt>Links</dt><dd><a href="https://github.com/Samanyu-Madhavarao/nba_analyst_agent" target="_blank" rel="noopener">GitHub repo</a></dd></div>
+    </dl>
+
+    <figure class="fig">
+        <img src="../assets/projects/nba-analyst-agent/hero.png" alt="Screenshot of the NBA analyst agent" onerror="this.parentElement.classList.add('missing');this.remove()">
+        <figcaption>Hero image: the agent in action (hero.png)</figcaption>
+      </figure>
+
+    <h2>Overview</h2>
+    <p>An AI agent that pulls live data from the NBA API and predicts the outcome of games in progress. It can also answer questions about player data and history.</p>
+    <p class="todo">TODO: Why did you build it? What question were you trying to answer, and how do you present the predictions?</p>
+
+    <h2>Goals and constraints</h2>
+    <ul>
+      <li>Keep up with real-time scores and statistics during a live game</li>
+      <li>Turn that data into win odds</li>
+      <li>Let users ask about players and their history</li>
+      <li class="todo">TODO: Add others, such as response time, API rate limits, or accuracy targets.</li>
+    </ul>
+
+    <h2>Design and approach</h2>
+
+    <h3>Data pipeline</h3>
+    <p class="todo">TODO: How do you pull data from the NBA API, how often do you poll, and how do you handle errors or missing data?</p>
+
+    <h3>LLM and statistics</h3>
+    <p>The language model (Gemini) uses a local Python feature set to compute statistics, so numbers come from code rather than from the model guessing.</p>
+    <p class="todo">TODO: Which features or tools does the model have access to? How does it turn them into odds? Add a short code snippet or a prompt example.</p>
+
+    <h3>Architecture</h3>
+    <p class="todo">TODO: Add a simple diagram: NBA API, Python feature set, Gemini, Flask app, user. Note how the pieces connect.</p>
+    <figure class="fig">
+        <img src="../assets/projects/nba-analyst-agent/architecture.png" alt="Architecture diagram" onerror="this.parentElement.classList.add('missing');this.remove()">
+        <figcaption>System architecture diagram (architecture.png)</figcaption>
+      </figure>
+    <figure class="fig">
+        <img src="../assets/projects/nba-analyst-agent/example-output.png" alt="Example prediction output" onerror="this.parentElement.classList.add('missing');this.remove()">
+        <figcaption>Example prediction for a live game (example-output.png)</figcaption>
+      </figure>
+
+    <h2>Challenges and what I learned</h2>
+    <p class="todo">TODO: Describe one or two real problems, such as stale data, LLM mistakes with numbers, or API limits, and how you fixed them. Say what you'd do differently.</p>
+
+    <h2>Results</h2>
+    <p class="todo">TODO: How well does it work? If you compared predictions with real outcomes, give the numbers. Otherwise, describe what it does well and where it falls short.</p>
+
+    <h2>Next steps</h2>
+    <p class="todo">TODO: What would you add or improve (better models, more features, a hosted demo)?</p>
+
+    <h2>Source code</h2>
+    <p>See the <a href="https://github.com/Samanyu-Madhavarao/nba_analyst_agent" target="_blank" rel="noopener">repository</a> for the full code.</p>
+
+    <nav class="case-nav" aria-label="Project navigation">
+      <a href="../projects.html">Back to projects</a>
+      <a href="arcade-controller.html">Next: Custom Arcade Controller</a>
+    </nav>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">&copy; <span id="year">2026</span> Samanyu Madhavarao</div>
+  </footer>
+  <script src="../js/main.js"></script>
+</body>
+</html>
