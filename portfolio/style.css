@@ -1,0 +1,53 @@
+/* Only basic colors, font, and the positioning needed to match the sketch */
+body {
+  background: white;
+  color: black;
+  font-family: "Times New Roman", Times, serif;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 40px 24px;
+}
+
+a { color: black; }
+
+nav, header {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 40px;
+}
+
+header { justify-content: space-between; margin-bottom: 80px; }
+
+h1, h2 { font-weight: normal; }
+h1 { font-size: 3rem; }
+
+.intro {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 200px;
+}
+
+.intro p { margin: 0; }
+
+.projects {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 40px;
+}
+
+.box {
+  width: 220px;
+  height: 200px;
+  border: 1px solid black;
+}
+
+.view-all {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  text-align: center;
+  text-decoration: none;
+  border: 1px solid black;
+  padding: 0 14px;
+  height: 200px;
+}
