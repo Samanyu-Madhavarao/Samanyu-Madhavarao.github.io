@@ -1,45 +1,106 @@
 /* Only basic colors, font, and the positioning needed to match the sketch */
+/* 1rem follows the window width (16px at 960px wide), so everything sized
+   in rem scales together. It stops at 12px so phone text stays readable. */
+html { font-size: max(12px, min(1.6667vw, 2.4dvh)); }
+
 body {
   background: white;
   color: black;
   font-family: "Times New Roman", Times, serif;
-  max-width: 960px;
-  margin: 0 auto;
-  padding: 40px 24px;
+  margin: 0;
+  padding: 2.5rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh;
+  box-sizing: border-box;
 }
+
+main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+h2 { margin-top: auto; }
 
 a { color: black; }
 
 nav, header {
   display: flex;
   flex-wrap: wrap;
-  gap: 40px;
 }
 
-header { justify-content: space-between; margin-bottom: 80px; }
+/* The top row scales with the page only up to 18px text (about a 1080px window) */
+header { 
+  justify-content: space-between; 
+  margin-bottom: 3rem; 
+  font-size: clamp(12px, 1.6667vw, 18px); 
+}
+nav, header { gap: 2.5em; }
+nav {justify-content: flex-end;}
 
 h1, h2 { font-weight: normal; }
 h1 { font-size: 3rem; }
+
+.line { display: block; }
 
 .intro {
   display: flex;
   flex-wrap: wrap;
   align-items: flex-end;
-  gap: 200px;
+  gap: 12.5rem;
+  margin-bottom: 2rem;
 }
 
 .intro p { margin: 0; }
 
-.projects {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 40px;
+.nav-reveal {
+  margin-left: auto; 
+  position: relative;
 }
 
+.nav-reveal::after {
+  content: "";
+  position: absolute;
+  width: 0.6em;
+  height: 0.6em;
+  background-color: black;
+  left: 100%;
+  top: 50%;
+  transform: translateY(-50%);
+  display: none;
+}
+
+.projects {
+  display: flex;
+  gap: 1.5rem;
+}
+
+/* Cards share the row equally and keep their shape as they resize */
 .box {
-  width: 220px;
-  height: 200px;
+  position: relative;
+  height: clamp(120px, 18vw, 30dvh);
+  flex: 1;
+  min-width: 0;
+  aspect-ratio: 11 / 10;
   border: 1px solid black;
+}
+
+.box::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-color: rgba(128, 128, 128, 0.5);
+  background-image: radial-gradient(black 1px, transparent 1.5px);
+  background-size: 20px 20px;
+  opacity: 0;
+  transition: opacity 0.3s;  
+}
+
+.box:hover::after,
+.box:focus-visible::after {
+  opacity: 1;
 }
 
 .view-all {
@@ -48,6 +109,77 @@ h1 { font-size: 3rem; }
   text-align: center;
   text-decoration: none;
   border: 1px solid black;
-  padding: 0 14px;
-  height: 200px;
+  padding: 0 0.875rem;
+  transition: background-color 0.3s, color 0.3s;
 }
+
+.view-all:hover,
+.view-all:focus-visible {
+  background-color: black;
+  color: white;
+}
+
+/*nav menu loading animation*/
+@keyframes reveal-menu {
+  from { clip-path: inset(0 100% 0 0); }
+  to   { clip-path: inset(0 0 0 0); }
+}
+
+@keyframes travel {
+  from { left: 0%; }
+  to   { left: 100%; }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to   { opacity: 100%; }
+}
+
+@keyframes fade-out {
+  to {opacity: 0; }
+}
+
+/*project load-in*/
+@keyframes reveal-box {
+  from { clip-path: inset(0 0 100% 0); }
+  to   { clip-path: inset(0 0 0 0); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .nav-reveal nav {
+    animation: reveal-menu 0.8s ease-in-out 0.2s both;
+  }
+
+  .nav-reveal::after {
+    display: block;
+    animation: travel 0.8s ease-in-out 0.2s both,
+               fade-out 0.1s linear 1s forwards;
+  }
+
+  .line {
+    animation: fade-in 0.6s ease-in both;
+    animation-delay: calc(0.2s + var(--i) * 0.25s);
+  }
+
+  h2 {
+    animation: fade-in 0.6s ease-in 1.55s backwards;
+  }
+
+  .projects {
+    animation: reveal-box 0.8s ease-in-out 1.55s backwards;
+  }
+}
+
+/* Show fewer cards as the screen narrows: 3, then 2, then 1 */
+@media (max-width: 900px) {
+  .box:nth-child(4) { display: none; }
+}
+
+@media (max-width: 650px) {
+  .box:nth-child(3) { display: none; }
+}
+
+@media (max-width: 450px) {
+  .box:nth-child(2) { display: none; }
+}
+
